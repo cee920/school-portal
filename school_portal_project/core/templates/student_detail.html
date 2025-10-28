@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.user.get_full_name }} - MFPA{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Student: {{ student.user.get_full_name }}</h2>
+    <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+    <p><strong>Enrollment Date:</strong> {{ student.enrollment_date }}</p>
+</div>
+
+<div class="card">
+    <h3>Add Grade</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+            <div class="form-group">
+                <label>Subject:</label>
+                {{ form.subject }}
+            </div>
+            <div class="form-group">
+                <label>Grade:</label>
+                {{ form.grade }}
+            </div>
+            <div class="form-group">
+                <label>Semester:</label>
+                {{ form.semester }}
+            </div>
+            <button type="submit" class="btn btn-primary">Add Grade</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Grades</h3>
+    {% if grades %}
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Grade</th>
+                <th>Semester</th>
+                <th>Last Updated</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.get_subject_display }}</td>
+                <td>{{ grade.grade }}</td>
+                <td>{{ grade.semester }}</td>
+                <td>{{ grade.updated_at|date:"M d, Y" }}</td>
+                <td>
+                    <a href="{% url 'edit_grade' grade.id %}" class="btn btn-secondary">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No grades available for this student.</p>
+    {% endif %}
+</div>
+{% endblock %}

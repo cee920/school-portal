@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Students - MFPA{% endblock %}
+
+{% block content %}
+<h2>Bulk Student Import</h2>
+
+<div class="card">
+    <h3>Upload CSV File</h3>
+    <p>CSV format: username,password,first_name,last_name,student_id</p>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.csv_file }}
+        </div>
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Sample CSV Format</h3>
+    <pre style="background: #f8f9fa; padding: 1rem; border-radius: 4px;">
+username,password,first_name,last_name,student_id
+john_doe,password123,John,Doe,STU001
+jane_smith,password123,Jane,Smith,STU002
+    </pre>
+</div>
+{% endblock %}

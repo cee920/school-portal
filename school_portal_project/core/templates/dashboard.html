@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - MFPA{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+{% if user.profile.role == 'admin' %}
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ students_count }}</div>
+        <div>Students</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ teachers_count }}</div>
+        <div>Teachers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ grades_count }}</div>
+        <div>Grades</div>
+    </div>
+</div>
+{% endif %}
+
+{% if user.profile.role == 'student' %}
+<div class="card">
+    <h3>Your Grades</h3>
+    {% if grades %}
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Grade</th>
+                <th>Semester</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.get_subject_display }}</td>
+                <td>{{ grade.grade }}</td>
+                <td>{{ grade.semester }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No grades available.</p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% if user.profile.role == 'teacher' %}
+<div class="card">
+    <h3>Grades You've Added</h3>
+    {% if grades %}
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Subject</th>
+                <th>Grade</th>
+                <th>Semester</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.student.user.get_full_name }}</td>
+                <td>{{ grade.get_subject_display }}</td>
+                <td>{{ grade.grade }}</td>
+                <td>{{ grade.semester }}</td>
+                <td>
+                    <a href="{% url 'edit_grade' grade.id %}" class="btn btn-secondary">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No grades added yet.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
